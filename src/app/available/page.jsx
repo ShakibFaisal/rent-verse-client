@@ -7,7 +7,7 @@
 //   useEffect(() => {
 //     const fetchData = async () => {
 //       try {
-//         const res = await fetch("http://localhost:4000/houses");
+//         const res = await fetch("https://rent-verse.vercel.app/houses");
 //         if (!res.ok) {
 //           throw new Error("Failed to fetch data");
 //         }
@@ -45,7 +45,7 @@ const Available = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await fetch("http://localhost:4000/houses");
+        const res = await fetch("https://rent-verse.vercel.app/houses");
         if (!res.ok) {
           throw new Error("Failed to fetch data");
         }

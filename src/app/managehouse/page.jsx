@@ -4,16 +4,23 @@ import React, { useEffect, useState, useContext } from "react";
 import Swal from "sweetalert2";
 import toast from "react-hot-toast";
 import { AuthContext } from "@/provider/AuthContext";
+import { useRouter } from "next/navigation";
 
 const ManageHouse = () => {
   const { user } = useContext(AuthContext);
+  const router = useRouter(); 
+
+  useEffect(() => {
+    if (!user) {
+      router.push("/login");
+    }
+  }, []);
   const [myHouses, setMyHouses] = useState([]);
   const [selectedHouse, setSelectedHouse] = useState(null);
 
-
   useEffect(() => {
     if (user) {
-      fetch(`http://localhost:4000/userhouse?email=${user.email}`)
+      fetch(`https://rent-verse.vercel.app/userhouse?email=${user.email}`)
         .then((res) => res.json())
         .then((data) => setMyHouses(data))
         .catch(() => toast.error("Failed to load houses"));
@@ -43,7 +50,7 @@ const ManageHouse = () => {
     };
 
     const res = await fetch(
-      `http://localhost:4000/houses/${selectedHouse._id}`,
+      `https://rent-verse.vercel.app/houses/${selectedHouse._id}`,
       {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
@@ -53,9 +60,7 @@ const ManageHouse = () => {
 
     if (res.ok) {
       setMyHouses(
-        myHouses.map((h) =>
-          h._id === selectedHouse._id ? updatedHouse : h
-        )
+        myHouses.map((h) => (h._id === selectedHouse._id ? updatedHouse : h))
       );
       toast.success("House Updated Successfully");
       document.getElementById("update_modal").close();
@@ -75,7 +80,7 @@ const ManageHouse = () => {
       confirmButtonText: "Yes, delete it!",
     }).then((result) => {
       if (result.isConfirmed) {
-        fetch(`http://localhost:4000/houses/${id}`, {
+        fetch(`https://rent-verse.vercel.app/houses/${id}`, {
           method: "DELETE",
         })
           .then((res) => res.json())
@@ -150,14 +155,10 @@ const ManageHouse = () => {
         </table>
       </div>
 
-     
       <dialog id="update_modal" className="modal">
         <div className="modal-box max-w-lg">
           {selectedHouse && (
-            <form
-              onSubmit={handleUpdateSubmit}
-              className="flex flex-col gap-3"
-            >
+            <form onSubmit={handleUpdateSubmit} className="flex flex-col gap-3">
               <input
                 type="text"
                 name="title"

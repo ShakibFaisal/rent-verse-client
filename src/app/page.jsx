@@ -12,7 +12,7 @@ const Page = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await fetch('http://localhost:4000/sorthouse');
+        const res = await fetch('https://rent-verse.vercel.app/sorthouse');
         if (!res.ok) {
           throw new Error('Failed to fetch data');
         }

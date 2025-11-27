@@ -1,3 +1,4 @@
+import Link from "next/link";
 import React from "react";
 
 const HouseCard = ({ house }) => {
@@ -27,12 +28,8 @@ const HouseCard = ({ house }) => {
       </div>
     
       <div className="px-6 py-4">
-        <button
-          className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded transition-colors duration-200"
-          onClick={() => alert(`More details about ${house.title}`)}
-        >
-          Details
-        </button>
+      
+        <Link  href={`/details/${house._id}`}  className="bg-orange-500 hover:bg-orange-600 text-white font-bold py-2 px-4 rounded transition-colors duration-200">Details</Link>
       </div>
     </div>
   );
